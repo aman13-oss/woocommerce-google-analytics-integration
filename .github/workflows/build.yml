@@ -40,13 +40,13 @@ jobs:
 
       # workflow_run: a call from dev-build-after-auto-merge.yml.
       - name: Publish dev build to GitHub
-        if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_run') && github.ref_name == 'trunk' }}
+        if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_run') && github.ref_name == 'trunk' && github.repository == 'woocommerce/woocommerce-google-analytics-integration' }}
         uses: woocommerce/grow/publish-extension-dev-build@46efe0b1b6f29cbd79ba37289fb89739420a42e7 # actions-v3.1.0
         with:
           extension-asset-path: woocommerce-google-analytics-integration.zip
 
       - name: Publish build artifact
-        if: ${{ ! ( (github.event_name == 'push' || github.event_name == 'workflow_run') && github.ref_name == 'trunk' ) }}
+        if: ${{ ! ( (github.event_name == 'push' || github.event_name == 'workflow_run') && github.ref_name == 'trunk' && github.repository == 'woocommerce/woocommerce-google-analytics-integration' ) }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: woocommerce-google-analytics-integration.zip
